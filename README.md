@@ -17,12 +17,25 @@ does not overwrite existing files. The catalog is generated from matching pairs
 in this repository's `.github/workflows` directory; it will be empty until
 compiled agentic workflows are added.
 
-The token needs access to The-Factory and the target repository. A fine-grained
-token needs repository Contents (read and write), Workflows (read and write),
-and Pull requests (read and write) permissions on the target, plus Contents
-read access to the source. Organization policies may require token approval.
-The token is held in the page's memory, sent only to `api.github.com`, and
-discarded when the page is closed or reloaded.
+### Personal access token
+
+Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new)
+with an expiration and these settings:
+
+- **Resource owner:** `User-Driven-Solutions`.
+- **Repository access:** select the target repository (for example, `D365JS`).
+  `The-Factory` is public and can be read without selecting it; include it if
+  access to the source repository must be explicitly granted.
+- **Repository permissions:**
+  - **Contents: Read and write** to read files and create Git objects and a branch.
+  - **Workflows: Read and write** to import the workflow's `.lock.yml` file.
+  - **Pull requests: Read and write** to create the pull request.
+  - **Metadata: Read-only** is granted automatically.
+
+The token owner must already have write access to the target repository.
+Organization policies may require an administrator to approve the token before
+it can write. The token is held in the page's memory, sent only to
+`api.github.com`, and discarded when the page is closed or reloaded.
 
 Review the pull request before merging. Imports only copy the selected pair;
 any shared files, configuration, secrets, permissions, and other dependencies
