@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>The Factory | Workflow imports</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">User Driven Solutions</p>
+    <h1>The Factory</h1>
+    <p>Import an agentic workflow into a repository through a pull request.</p>
+    <section>
+      <h2>Connect to GitHub</h2>
+      <p>Use a GitHub token with access to the source and target repositories. It stays in this page’s memory and is sent only to the GitHub API.</p>
+      <label for="token">GitHub personal access token</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false">
+      <button id="connect" type="button">Load repositories and workflows</button>
+    </section>
+    <section>
+      <h2>Choose an import</h2>
+      <label for="repository">Target repository</label>
+      <select id="repository" disabled><option>Connect to GitHub first</option></select>
+      <label for="workflow">Workflow</label>
+      <select id="workflow" disabled><option>Connect to GitHub first</option></select>
+      <p>Existing files are never overwritten. Review the pull request and configure any required imports, secrets, permissions and other dependencies before enabling a workflow.</p>
+      <button id="import" type="button" disabled>Create import pull request</button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p><a id="pull-request" hidden target="_blank" rel="noopener noreferrer">Open pull request</a></p>
+  </main>
+</body>
+</html>
