@@ -10,7 +10,7 @@ permissions:
   contents: read
   issues: read
   pull-requests: read
-  copilot: write
+  copilot-requests: write
 tools:
   github:
     mode: gh-proxy
