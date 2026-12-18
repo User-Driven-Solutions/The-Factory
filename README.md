@@ -6,6 +6,10 @@ An agentic control hub
 Serve this directory over HTTP (for example, `python3 -m http.server 8000`) and open
 `http://localhost:8000`. You can also host the static site on GitHub Pages.
 
+The `Deploy to GitHub Pages` workflow publishes the site assets on every push to
+`main`. In repository settings, set **Pages → Build and deployment → Source** to
+**GitHub Actions**. The workflow publishes `index.html` and its required assets.
+
 Enter a GitHub personal access token, load the catalog, and select a writable
 User-Driven-Solutions repository and workflow. The app creates a branch and
 pull request containing the workflow's `.md` source and `.lock.yml` file. It
